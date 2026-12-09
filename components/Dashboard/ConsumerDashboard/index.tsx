@@ -47,6 +47,7 @@ import TabPill from "../TabPill";
 import Wave from "../Wave";
 import TowerIcon from "../TowerIcon";
 import DashboardOverview from "../DashboardOverview";
+import baseUrl from "@/components/util/baseUrl";
 /* ---------- Font ---------- */
 
 const font = Plus_Jakarta_Sans({
@@ -376,7 +377,7 @@ export default function Dashboard() {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/v1/api/consumer-consent-details/",
+`${baseUrl}consumer-consent-details/`,
         payload,
         {
           headers: {
@@ -456,7 +457,7 @@ export default function Dashboard() {
     }
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/v1/api/bulk-consumer-consent/",
+        `${baseUrl}bulk-consumer-consent/`,
         payload,
         {
           headers: {
