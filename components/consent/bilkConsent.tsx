@@ -68,12 +68,15 @@ export default function BulkConsent({
   handleBulkGiveConsent,
   closeConnectionModal,
 }: BulkConsentProps) {
+console.log("consentDetails:", consentDetails);
+console.log("Is Array:", Array.isArray(consentDetails));
+console.log("Consent Length:", consentDetails?.length);
   const isConsentGiven = (item: ConsentDetail) =>
     consentBulkAnswers[item.id] === "yes";
 
   const grantedCount = consentDetails.filter(isConsentGiven).length;
 
-  // Ek hi jagah se consumers lo, baar baar optional chaining nahi
+  
   const consumers = consumerDetails?.consumer_no ?? [];
   const mobileNo = consumerDetails?.primary_mobile_no ?? "";
   const hasManyConsumers = consumers.length > SCROLL_LIMIT;
@@ -213,7 +216,7 @@ export default function BulkConsent({
 
         {/* 1 col mobile -> 2 col sm -> 3 col lg -> 4 col 2xl */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {consentDetails.map((item) => {
+          {consentDetails?.map((item) => {
             const Icon = ICON_MAP[item.consent_icon] ?? ShieldCheck; // fallback icon
             const isGiven = isConsentGiven(item);
 
@@ -263,7 +266,7 @@ export default function BulkConsent({
 
                 {/* Heading + description */}
                 <h4 className="mt-3 wrap-break-word text-[14px] font-bold text-[#142b57]">
-                  {item.consent_heading}
+                  {item.consent_heading} 
                 </h4>
                 <p className="mt-1 flex-1 wrap-break-word text-[12px] leading-relaxed text-[#475577]">
                   {item.consent_description}

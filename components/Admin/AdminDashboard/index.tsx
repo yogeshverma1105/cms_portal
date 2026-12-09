@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import AreaFilters, { DashboardFilters } from "../AreaFilters";
 import DashboardStats from "../DashboardStats";
 import ConsentAnalytics from "../ConsentAnalytics";
@@ -10,6 +10,9 @@ import MISReports from "../MISReports";
 import { LayoutDashboard } from "lucide-react";
 import RevokedConsentMIS from "../RevokedConsentMIS";
 import ConsentReceivedMIS from "../ConsentReceivedMIS";
+
+import getConsumerConsentByDeparment , {type ConsumerConsentHistoryDepResponse }  from "@/components/services/getConsumerConsentByDeparment";
+import { useAppAuth } from "@/context/AuthAppContext";
 
 const initialFilters: DashboardFilters = {
   circle: "jabalpur",
@@ -145,7 +148,8 @@ export default function AdminDashboard() {
   // const [filters, setFilters] = useState(initialFilters);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-
+  const {adminToken}=useAppAuth()
+  const [consumerConsentDetails ,setConsumerConsentDetails]=useState<any|null>(null)
   // const filteredConsumers = useMemo(() => {
   //   return sampleConsumers.filter((consumer) => {
   //     const matchesCircle =
@@ -194,13 +198,39 @@ export default function AdminDashboard() {
   //   setFilters(nextFilters);
   //   setPage(1);
   // };
+  const fetchConsumersConsentDetails = useCallback(async (token: string) => {
+  try {
+    const response = await getConsumerConsentByDeparment(token);
+    console.log(response, "Consumer Consent Details Response");
+    if (response) {
+      setConsumerConsentDetails(response);
+    }
 
-  const summary = {
-    totalConsumers: 7000000,
-    consentGiven: 4200000,
-    pending: 2800000,
-    fullyCompleted: 3500000,
+  } catch (error: unknown) {
+    console.error("Failed to fetch consumer consent details:", error);
+  }
+}, []);
+
+useEffect(() => {
+  if (!adminToken) return;
+  fetchConsumersConsentDetails(adminToken);
+}, [adminToken, fetchConsumersConsentDetails]);
+
+const TOTAL_CONSUMERS = 7000000;
+
+const summary = useMemo(() => {
+  const apiSummary = consumerConsentDetails?.summary;
+
+  const totalIVRS = apiSummary?.total_ivrs ?? 0;
+  const completedIVRS = apiSummary?.completed_ivrs ?? 0;
+
+  return {
+    totalConsumers: TOTAL_CONSUMERS,
+    consentGiven: totalIVRS,
+    pending: Math.max(0, TOTAL_CONSUMERS - totalIVRS),
+    fullyCompleted: completedIVRS,
   };
+}, [consumerConsentDetails]);
 
   return (
     <main className="min-h-screen w-full   space-y-6 bg-[#f5f8fd] p-4 sm:p-6 lg:p-8">
@@ -239,7 +269,7 @@ export default function AdminDashboard() {
         {/* NEW: Consent Received MIS */}
         <ConsentReceivedMIS />
         {/* Existing Question-wise Analytics */}
-        <ConsentAnalytics data={questionData} />
+        <ConsentAnalytics consentSummary={consumerConsentDetails?.consent_wise_summary } />
         <ConsumerSearch
           value={search}
           onSearch={(value) => {
