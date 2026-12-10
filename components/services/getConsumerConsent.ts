@@ -39,7 +39,7 @@ export interface ConsumerConsentResponse {
  const getConsumerConsentData = async (
   token: string
 ): Promise<ConsumerConsentResponse["data"]> => {
-  const url = `${baseUrl}get-consumer-consent`;
+  const url = `${baseUrl}get-consumer-consent/`;
 
   const response = await axios.get<ConsumerConsentResponse>(
     url,{

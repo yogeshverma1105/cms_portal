@@ -164,18 +164,13 @@ export default function Dashboard() {
 
   const [query, setQuery] = useState("");
   const [showAllServices, setShowAllServices] = useState(false);
-
-  const [connectionList, setConnectionList] =
-    useState(null);
-
+  // const [connectionList, setConnectionList] =useState(null);
   // Consent API Data
   const [isConsentLoading, setIsConsentLoading] = useState(false);
 
   // Individual consent answers
-  if (!consumerDetails) {
-  return <p>Consumer details not available.</p>;
-}
-  const [isBulkConsentOpen, setIsBulkConsentOpen] = useState(false);
+ 
+  // const [isBulkConsentOpen, setIsBulkConsentOpen] = useState(false);
   const [toast, setToast] = useState<{
     id: number;
     type: ToastType;
@@ -252,7 +247,7 @@ export default function Dashboard() {
     async (token: string, ivrsNumber: string) => {
       try {
         const response = await getConsumerConsentHistory(token, ivrsNumber);
-        console.log("Consumer Consent History:", response);
+        // console.log("Consumer Consent History:", response);
 
         setConsumerConsentHistoryDetails(response ?? null);
       } catch (error: any) {
@@ -261,7 +256,7 @@ export default function Dashboard() {
           error.response?.data || error.message,
         );
       } finally {
-        // setLoading(false);
+        setLoading(false);
       }
     },
     [],
