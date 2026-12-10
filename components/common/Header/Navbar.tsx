@@ -105,10 +105,10 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-3 px-3 py-0.5 sm:px-6 sm:py-2 lg:px-10">
 
           {/* Logo */}
-          <Link
-            href="/consent_dashboard"
+          {/* <Link
+            href="/"
             className="flex min-w-0 items-center gap-1"
-          >
+          > */}
             <div className="relative h-12 w-16.5 shrink-0 sm:h-13">
               <Image
                 src="/vidhut_logo_3.0.png"
@@ -141,7 +141,7 @@ export default function Navbar() {
                 Empowering Consumers. Ensuring Transparency.
               </p>
             </div>
-          </Link>
+          {/* </Link> */}
 
           {/* Right Actions */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">

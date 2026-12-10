@@ -44,6 +44,7 @@ export function AuthAppProvider({
     try {
       // Consumer Cookies
       const cookieToken = Cookies.get("authToken");
+      console.log(cookieToken,"gettoken")
       const cookieRefreshToken = Cookies.get("refreshToken");
       const cookieUser = Cookies.get("userData");
       const cookieMobile = Cookies.get("phone");
@@ -105,6 +106,7 @@ export function AuthAppProvider({
     userData: User
   ) => {
     Cookies.set("authToken", accessToken, cookieOptions);
+    console.log(accessToken)
     Cookies.set("refreshToken", refreshToken, cookieOptions);
     Cookies.set("userData", JSON.stringify(userData), cookieOptions);
 
