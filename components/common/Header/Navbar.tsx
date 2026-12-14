@@ -34,6 +34,7 @@ export default function Navbar() {
   const [isLoading, setIsLoading] = useState(false);
 
   const pathname = usePathname();
+ 
   const router = useRouter();
 
   const showAdminLogin = pathname === "/";
@@ -91,13 +92,10 @@ export default function Navbar() {
     }
   };
 
-
   const handleAdminLogout = async () => {
-  await adminLogout();
-
-  router.replace("/");
-  router.refresh();
-};
+    await adminLogout();
+      router.replace("/");
+  };
 
   return (
     <>
@@ -170,7 +168,7 @@ export default function Navbar() {
             )}
 
             {/* Admin Logout */}
-            {showAdminLogout && (
+            {pathname==="/admin/" && (
               <Button
                 type="button"
                 variant="danger"
