@@ -26,9 +26,7 @@ export default function Navbar() {
   const [isLoading, setIsLoading] = useState(false);
 
   const pathname = usePathname();
-  console.log("Current Pathname:", pathname);
   const router = useRouter();
-// const normalizedPath = pathname.replace(/\/+$/, "");
   const showAdminLogin = pathname === "/";
   const showAdminLogout = pathname === "/admin";
 
@@ -82,17 +80,19 @@ export default function Navbar() {
 
   const handleAdminLogout = async () => {
     await adminLogout();
-
-    // router.replace("/");
-    // router.refresh();
+      router.replace("/");
   };
 
   return (
     <>
       <header className="relative z-30 border-b border-[#e5ebf5] bg-white shadow-sm">
         <div className="flex items-center justify-between gap-3 px-3 py-0.5 sm:px-6 sm:py-2 lg:px-10">
-        
-          <div className="flex min-w-0 items-center gap-1">
+
+          {/* Logo */}
+          {/* <Link
+            href="/"
+            className="flex min-w-0 items-center gap-1"
+          > */}
             <div className="relative h-12 w-16.5 shrink-0 sm:h-13">
               <Image
                 src="/vidhut_logo_3.0.png"
@@ -125,7 +125,8 @@ export default function Navbar() {
                 Empowering Consumers. Ensuring Transparency.
               </p>
             </div>
-          </div>
+          {/* </Link> */}
+
           {/* Right Actions */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             <button
@@ -152,7 +153,7 @@ export default function Navbar() {
           )}
 
             {/* Admin Logout */}
-            {pathname==="/admin" && (
+            {pathname==="/admin/" && (
               <Button
                 type="button"
                 variant="danger"

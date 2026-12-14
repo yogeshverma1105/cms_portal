@@ -42,8 +42,14 @@ export function AuthAppProvider({
   // Initialize Authentication From Cookies
   useEffect(() => {
     try {
-      // Consumer Cookies
+        const allCookies = Cookies.get();
+          if (Object.keys(allCookies).length === 0) {
+            window.location.replace("/");
+            return;
+          }
+
       const cookieToken = Cookies.get("authToken");
+      console.log(cookieToken,"gettoken")
       const cookieRefreshToken = Cookies.get("refreshToken");
       const cookieUser = Cookies.get("userData");
       const cookieMobile = Cookies.get("phone");
@@ -79,11 +85,11 @@ export function AuthAppProvider({
 
   // Common Cookie Options
   const cookieOptions = {
-    expires: 1,
-    path: "/",
-    sameSite: "strict" as const,
-    secure: process.env.NODE_ENV === "production",
-  };
+  expires: 1,
+  path: "/",
+  sameSite: "lax" as const,
+  secure: false,
+};
 
   // ---------------- CONSUMER AUTH ----------------
 
@@ -105,6 +111,7 @@ export function AuthAppProvider({
     userData: User
   ) => {
     Cookies.set("authToken", accessToken, cookieOptions);
+    console.log(accessToken)
     Cookies.set("refreshToken", refreshToken, cookieOptions);
     Cookies.set("userData", JSON.stringify(userData), cookieOptions);
 
