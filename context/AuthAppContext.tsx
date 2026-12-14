@@ -42,11 +42,11 @@ export function AuthAppProvider({
   // Initialize Authentication From Cookies
   useEffect(() => {
     try {
-        const allCookies = Cookies.get();
-          if (Object.keys(allCookies).length === 0) {
-            window.location.replace("/");
-            return;
-          }
+        // const allCookies = Cookies.get();
+        //   if (Object.keys(allCookies).length === 0) {
+        //     window.location.replace("/");
+        //     return;
+        //   }
 
       const cookieToken = Cookies.get("authToken");
       console.log(cookieToken,"gettoken")
