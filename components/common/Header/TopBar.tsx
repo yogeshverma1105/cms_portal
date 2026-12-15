@@ -2,17 +2,20 @@
 
 import { useState } from "react";
 import { Phone, Mail } from "lucide-react";
+import { useFontSize } from "@/context/FontSizeContext";
 
 export default function TopBar() {
   const [language, setLanguage] = useState<"en" | "hi">("en");
-  const [fontSize, setFontSize] = useState<"small" | "normal" | "large">("normal");
+  // const [fontSize, setFontSize] = useState<"small" | "normal" | "large">("normal");
+    // Global Font Size Context
+  const { fontSize, setFontSize } = useFontSize();
 
   return (
     <div
       className="
         flex flex-nowrap items-center justify-start gap-x-6
         overflow-x-auto whitespace-nowrap
-        bg-gradient-to-r from-[#0866c6] to-[#082f70] px-4 py-1 text-white sm:px-6 lg:justify-between lg:px-10
+        bg-linear-to-r from-[#0866c6] to-[#082f70] px-4 py-1 text-white sm:px-6 lg:justify-between lg:px-10
         [scrollbar-none] [&::-webkit-scrollbar]:hidden
       "
     >
@@ -46,7 +49,7 @@ export default function TopBar() {
             onClick={() => setLanguage("en")}
             className={`px-4 py-1 transition ${
               language === "en"
-                ? "bg-gradient-to-r from-[#0866c6] to-[#082f70] text-white hover:from-[#0757aa] hover:to-[#06265c] shadow-md hover:shadow-lg"
+                ? "bg-linear-to-r from-[#0866c6] to-[#082f70] text-white hover:from-[#0757aa] hover:to-[#06265c] shadow-md hover:shadow-lg"
                 : "text-[#103982] hover:bg-blue-50"
             }`}
           >
@@ -82,6 +85,7 @@ export default function TopBar() {
             </button>
           ))}
         </div>
+        
 
       </div>
     </div>

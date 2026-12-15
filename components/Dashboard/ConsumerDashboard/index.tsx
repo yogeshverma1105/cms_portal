@@ -411,8 +411,9 @@ export default function Dashboard() {
   const handleConsumerLogout = async () => {
     console.log("Logging out consumer");
     await logout();
-    router.replace("/");
-    router.refresh();
+    window.location.replace("/");
+    // router.replace("/");
+    // router.refresh();
 };
   const handleBulkGiveConsent = async () => {
     setLoading(true);

@@ -7,6 +7,7 @@ import Navbar from "@/components/common/Header/Navbar";
 import { AuthAppProvider } from "@/context/AuthAppContext";
 
 import "./globals.css";
+import { FontSizeProvider } from "@/context/FontSizeContext";
 // ❌ `framer-motion/remix` import hata diya (neeche reason hai)
 
 const geistSans = Geist({
@@ -33,6 +34,8 @@ export default function RootLayout({children,}: {children: React.ReactNode;}) {
       {/* <body className="min-h-full min-w-4xl flex flex-col"> */}
       <body className="min-h-screen w-full min-w-0 flex flex-col overflow-x-hidden">
         {/* Provider TopBar/Navbar ko bhi cover karta hai, taaki wahan bhi useAppAuth() chale */}
+
+      <FontSizeProvider>
         <AuthAppProvider>
           {/* Sticky Header */}
           <div className="sticky top-0 z-50 w-full shrink-0">
@@ -42,6 +45,7 @@ export default function RootLayout({children,}: {children: React.ReactNode;}) {
           {/* <NoticeBar /> */}
           <main className="flex-1">{children}</main>
         </AuthAppProvider>
+        </FontSizeProvider>
       </body>
     </html>
   );
