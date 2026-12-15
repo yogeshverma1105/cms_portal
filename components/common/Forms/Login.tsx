@@ -67,6 +67,7 @@ export default function Login() {
   const [resendTimer, setResendTimer] = useState(0);
   const [isRedirecting, setIsRedirecting] = useState(false);
   const [toast, setToast] = useState<ToastData | null>(null);
+  const [disabled, setDisabled] = useState(false);
 
   const redirectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -88,33 +89,6 @@ export default function Login() {
   );
 
   const handleToastClose = useCallback(() => setToast(null), []);
-
-  /* ---------- Effect 1: page active hone par saara state reset ---------- */
-
-  // useEffect(() => {
-  //   clearRedirectTimer();
-  //   setMobile("");
-  //   setError("");
-  //   setLoading(false);
-  //   setOtpSent(false);
-  //   setDevMessage("");
-  //   setResendTimer(0);
-  //   setIsRedirecting(false);
-  //   setToast(null);
-  //   setResetTrigger((p) => !p);
-
-  //   return clearRedirectTimer; // unmount par timer clear
-  // }, [pathname, clearRedirectTimer]);
-
-  /* ---------- Effect 2: already logged-in hai to dashboard bhejo ---------- */
-
-  // useEffect(() => {
-  //   // isRedirecting true ho to skip: verify ke baad toast dikhana hai, turant redirect nahi
-  //   if (isLoading || !isAuthenticated || isRedirecting) return;
-  //   router.replace(DASHBOARD_ROUTE);
-  // }, [isLoading, isAuthenticated, isRedirecting, router]);
-
-  /* ---------- Effect 3: resend countdown ---------- */
 
   const isCounting = resendTimer > 0;
 
@@ -145,6 +119,7 @@ export default function Login() {
         });
         const response = await sendOtp({ mobile });
         setDevMessage(response?.message);
+        setDisabled(true);
         setOtpSent(true);
         showToast(
           "success",
@@ -228,6 +203,8 @@ export default function Login() {
                         `/consent`
                     );
                 }, 500);
+
+        setDisabled(false);
 
         
       } catch (err: any) {
@@ -331,6 +308,7 @@ export default function Login() {
               />
 
               <Button
+                disabled={disabled}
                 type="submit"
                 variant="primary"
                 fullWidth

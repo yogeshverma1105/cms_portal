@@ -416,6 +416,7 @@ export default function Dashboard() {
 };
   const handleBulkGiveConsent = async () => {
     setLoading(true);
+    setIsConsentLoading(true);
     const payload = {
       ivrs_list: consumerDetails?.consumer_no?.map((ivrs) => ({
         consumer_ivrs_no: ivrs.consumer_no,
@@ -462,6 +463,8 @@ export default function Dashboard() {
       );
       console.log("Bulk Consent Response:", response.data);
       if (response.status === 200 || response.data?.success === "SUCCESS") {
+        setIsConsentLoading(false);
+        fetchConsumerConsentData(token)
         setToast({
           id: Date.now(),
           type: "success",
@@ -471,6 +474,8 @@ export default function Dashboard() {
             "Your bulk consent has been submitted successfully.",
           duration: 3000,
         });
+        setIsConsentLoading(false);
+        fetchConsumerConsentData(token)
       }
     } catch (error: any) {
       setToast({
@@ -485,6 +490,7 @@ export default function Dashboard() {
     } finally {
       setActiveModal(null);
       setLoading(false);
+      
     }
   };
 

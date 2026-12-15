@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
       {
         source: "/v1/api/:path*/",
         destination: "http://127.0.0.1:8001/v1/api/:path*/",
+        // destination: "http://10.10.22.168:8001/v1/api/:path*/",
       },
     ];
   },
